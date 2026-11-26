@@ -23,8 +23,6 @@ export default function Stack() {
 
   if (!loading && skills.length === 0) return null;
 
-  // Catagory = "path". Har path ke andar Order value se stages banते
-  // hain — same Order wale skills ek stage me saath dikhte hain.
   const paths = {};
   skills.forEach((s) => {
     const cat = s.catagory || "Other";
@@ -63,7 +61,6 @@ export default function Stack() {
         <p className="font-mono text-sm text-[var(--text-muted)]">Loading...</p>
       ) : (
         <>
-          {/* Path tabs */}
           <div className="mb-6 flex flex-wrap justify-center gap-2">
             {pathNames.map((name) => (
               <button
@@ -95,7 +92,6 @@ export default function Stack() {
             // PATH: {activePath?.toUpperCase()}
           </p>
 
-          {/* Vertical stage sequence */}
           <div className="flex flex-col items-center">
             {stageKeys.map((key, stageIdx) => {
               const stageSkills = stageMap[key];
@@ -136,7 +132,6 @@ export default function Stack() {
                               className="flex flex-col items-center gap-2"
                             >
                               <div className="relative h-16 w-16 sm:h-20 sm:w-20">
-                                {/* Hexagon outline */}
                                 <svg
                                   className="absolute inset-0 h-full w-full"
                                   viewBox="0 0 100 100"
@@ -158,7 +153,6 @@ export default function Stack() {
                                   />
                                 </svg>
 
-                                {/* Icon */}
                                 <div className="absolute inset-0 flex items-center justify-center">
                                   {isImageIcon ? (
                                     <img
@@ -178,7 +172,6 @@ export default function Stack() {
                                   )}
                                 </div>
 
-                                {/* Apex label */}
                                 {isApex && (
                                   <span
                                     className="absolute -top-2 left-1/2 -translate-x-1/2 font-pixel text-[6px] uppercase"
