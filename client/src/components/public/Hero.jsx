@@ -15,7 +15,7 @@ function renderStyledTagline(text) {
       </strong>
     ) : (
       <span key={i}>{part}</span>
-    )
+    ),
   );
 }
 
@@ -40,24 +40,37 @@ export default function Hero() {
       .finally(() => setLoading(false));
   }, []);
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   const handleResumeClick = () => trackResumeDownload().catch(() => {});
 
   const resumeDownloadUrl = social?.resumeUrl
-    ? buildDownloadUrl(social.resumeUrl, `${profile?.name || "Resume"}_Resume.pdf`)
+    ? buildDownloadUrl(
+        social.resumeUrl,
+        `${profile?.name || "Resume"}_Resume.pdf`,
+      )
     : null;
 
   return (
-    <header id="top" className="mx-auto max-w-3xl px-6 pb-20 pt-20 text-center sm:pt-28">
+    <header
+      id="top"
+      className="mx-auto max-w-3xl px-6 pb-20 pt-20 text-center sm:pt-28"
+    >
       {loading ? (
         <div className="animate-pulse">
-          <div className="mx-auto h-12 w-64 rounded" style={{ backgroundColor: "var(--card-bg-hover)" }} />
-          <div className="mx-auto mt-6 h-5 w-80 rounded" style={{ backgroundColor: "var(--card-bg-hover)" }} />
+          <div
+            className="mx-auto h-12 w-64 rounded"
+            style={{ backgroundColor: "var(--card-bg-hover)" }}
+          />
+          <div
+            className="mx-auto mt-6 h-5 w-80 rounded"
+            style={{ backgroundColor: "var(--card-bg-hover)" }}
+          />
         </div>
       ) : (
         <>
           <h1 className="font-pixel text-2xl leading-[1.5] text-[var(--text-primary)] sm:text-4xl">
-            Hi, I'm {profile?.name?.split(" ")[0]}!
+            Hi,I'm {profile?.name?.split(" ")[0]}!
             <span
               className="ml-2 inline-block h-[0.75em] w-[0.4em] translate-y-[3px] bg-[var(--accent-cyan)]"
               style={{ opacity: cursorOn ? 1 : 0 }}
@@ -82,7 +95,11 @@ export default function Hero() {
             <button
               onClick={() => scrollTo("contact")}
               className="border px-5 py-2.5 font-pixel text-[9px] uppercase"
-              style={{ backgroundColor: "var(--accent-cyan)", borderColor: "var(--accent-cyan)", color: "var(--accent-cyan-on)" }}
+              style={{
+                backgroundColor: "var(--accent-cyan)",
+                borderColor: "var(--accent-cyan)",
+                color: "var(--accent-cyan-on)",
+              }}
             >
               hire me
             </button>
@@ -92,7 +109,10 @@ export default function Hero() {
             <div className="relative mx-auto mt-10 max-w-md">
               <div
                 className="border px-5 py-4"
-                style={{ backgroundColor: "var(--bg)", borderColor: "var(--card-border-strong)" }}
+                style={{
+                  backgroundColor: "var(--bg)",
+                  borderColor: "var(--card-border-strong)",
+                }}
               >
                 <p className="font-pixel text-[10px] uppercase leading-relaxed text-[var(--text-secondary)]">
                   Hey! I'm {profile?.name?.split(" ")[0]}. {profile.bio}
@@ -100,7 +120,10 @@ export default function Hero() {
               </div>
               <div
                 className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b border-r"
-                style={{ backgroundColor: "var(--bg)", borderColor: "var(--card-border-strong)" }}
+                style={{
+                  backgroundColor: "var(--bg)",
+                  borderColor: "var(--card-border-strong)",
+                }}
               />
             </div>
           )}
