@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import CityscapeBackground from "../../components/public/CityscapeBackground";
 import LoadingScreen from "../../components/public/LoadingScreen";
+import TouchEffect from "../../components/public/TouchEffect";
 import Navbar from "../../components/public/Navbar";
 import Hero from "../../components/public/Hero";
 import About from "../../components/public/About";
@@ -28,7 +29,7 @@ export default function Home() {
       style={{ backgroundColor: "var(--bg)" }}
     >
       <LoadingScreen />
-
+      <TouchEffect />
       <div className="pointer-events-none fixed inset-0 z-0">
         <CityscapeBackground />
       </div>
